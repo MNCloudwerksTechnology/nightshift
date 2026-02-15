@@ -662,6 +662,10 @@ func (o *Orchestrator) PlanPrompt(task *tasks.Task) string {
 }
 
 func (o *Orchestrator) buildPlanPrompt(task *tasks.Task) string {
+	if task.Category == tasks.CategoryDecomposition {
+		return o.buildDecompositionPlanPrompt(task)
+	}
+
 	return fmt.Sprintf(`You are a planning agent. Create a detailed execution plan for this task.
 
 ## Task
@@ -690,6 +694,10 @@ Description: %s
 }
 
 func (o *Orchestrator) buildImplementPrompt(task *tasks.Task, plan *PlanOutput, iteration int) string {
+	if task.Category == tasks.CategoryDecomposition {
+		return o.buildDecompositionImplementPrompt(task, plan, iteration)
+	}
+
 	iterationNote := ""
 	if iteration > 1 {
 		iterationNote = fmt.Sprintf("\n\n## Note\nThis is iteration %d. Previous attempts did not pass review. Pay attention to the feedback in the plan description.", iteration)
@@ -727,6 +735,10 @@ Description: %s
 }
 
 func (o *Orchestrator) buildReviewPrompt(task *tasks.Task, impl *ImplementOutput) string {
+	if task.Category == tasks.CategoryDecomposition {
+		return o.buildDecompositionReviewPrompt(task, impl)
+	}
+
 	return fmt.Sprintf(`You are a code review agent. Review this implementation.
 
 ## Task
@@ -755,6 +767,83 @@ Description: %s
 
 Set "passed" to true ONLY if the implementation is correct and complete.
 `, task.ID, task.Title, task.Description, impl.Summary, impl.FilesModified)
+}
+
+func (o *Orchestrator) buildDecompositionPlanPrompt(task *tasks.Task) string {
+	return fmt.Sprintf(`You are a decomposition agent. Your goal is to break down a large Epic or feature into actionable sub-tasks.
+
+## Epic Task
+ID: %s
+Title: %s
+Description: %s
+
+## Instructions
+1. Analyze the Epic and identify distinct, actionable components.
+2. For each component, define a clear title and description.
+3. Plan to use 'td add' to create these sub-tasks in the task management system.
+4. Each sub-task should be independent and appropriately scoped.
+5. Output only valid JSON. Use this schema:
+
+{
+  "steps": ["Identify components", "Draft sub-tasks", "Create tasks in td"],
+  "files": [],
+  "description": "Plan to break down the epic into [N] sub-tasks."
+}
+`, task.ID, task.Title, task.Description)
+}
+
+func (o *Orchestrator) buildDecompositionImplementPrompt(task *tasks.Task, plan *PlanOutput, iteration int) string {
+	iterationNote := ""
+	if iteration > 1 {
+		iterationNote = fmt.Sprintf("\n\n## Note\nThis is iteration %d. Previous attempts did not pass review.", iteration)
+	}
+
+	return fmt.Sprintf(`You are a decomposition agent. Break down this Epic and create sub-tasks.
+
+## Epic Task
+ID: %s
+Title: %s
+Description: %s
+
+## Plan
+%s
+%s
+
+## Instructions
+1. Use 'td add "title" --description "description" --label "nightshift"' to create each sub-task.
+2. Ensure each sub-task has a descriptive title and enough detail for another agent or developer to work on it.
+3. Mark the Epic as completed in 'td' if appropriate after creating sub-tasks.
+4. Output a summary as JSON:
+
+{
+  "files_modified": [],
+  "summary": "Created [N] sub-tasks in td for this epic."
+}
+`, task.ID, task.Title, task.Description, plan.Description, iterationNote)
+}
+
+func (o *Orchestrator) buildDecompositionReviewPrompt(task *tasks.Task, impl *ImplementOutput) string {
+	return fmt.Sprintf(`You are a review agent. Verify that the Epic has been correctly decomposed.
+
+## Epic Task
+ID: %s
+Title: %s
+Description: %s
+
+## Decomposition Summary
+%s
+
+## Instructions
+1. Verify if the sub-tasks created are actionable and cover the scope of the Epic.
+2. Confirm 'td' was used correctly to add tasks.
+3. Output your review as JSON:
+
+{
+  "passed": true/false,
+  "feedback": "detailed feedback",
+  "issues": ["issue1", ...]
+}
+`, task.ID, task.Title, task.Description, impl.Summary)
 }
 
 // prURLPattern matches standard GitHub pull request URLs.

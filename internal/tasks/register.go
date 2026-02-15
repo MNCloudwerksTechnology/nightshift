@@ -68,6 +68,8 @@ func parseCategoryString(s string) TaskCategory {
 		return CategoryMap
 	case "emergency":
 		return CategoryEmergency
+	case "decomposition":
+		return CategoryDecomposition
 	default:
 		return CategoryAnalysis
 	}

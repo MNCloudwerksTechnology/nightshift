@@ -96,23 +96,30 @@ func (r *TDReader) listTasks(ctx context.Context, projectPath string) ([]TaskIte
 	}
 
 	// Convert to TaskItems
-	var tasks []TaskItem
+	var tasksList []TaskItem
 	for _, t := range tdTasks {
-		tasks = append(tasks, TaskItem{
+		cat := tasks.CategoryPR // Default
+		if strings.ToLower(t.Type) == "epic" {
+			cat = tasks.CategoryDecomposition
+		}
+
+		tasksList = append(tasksList, TaskItem{
 			ID:          t.ID,
 			Title:       t.Subject,
 			Description: t.Description,
 			Priority:    parsePriority(t.Priority),
+			Category:    cat,
 			Labels:      t.Labels,
 			Source:      "td",
 			Metadata: map[string]string{
 				"status": t.Status,
 				"owner":  t.Owner,
+				"type":   t.Type,
 			},
 		})
 	}
 
-	return tasks, nil
+	return tasksList, nil
 }
 
 // tdTask represents a task from td's JSON output.
@@ -122,6 +129,7 @@ type tdTask struct {
 	Description string   `json:"description"`
 	Status      string   `json:"status"`
 	Priority    string   `json:"priority"`
+	Type        string   `json:"type"`
 	Owner       string   `json:"owner"`
 	Labels      []string `json:"labels"`
 }
@@ -160,6 +168,17 @@ func (r *TDReader) Complete(ctx context.Context, projectPath, taskID string) err
 	return cmd.Run()
 }
 
+// Create adds a new task to td.
+func (r *TDReader) Create(ctx context.Context, projectPath, title, description string, labels []string) error {
+	args := []string{"add", title, "--description", description}
+	for _, l := range labels {
+		args = append(args, "--label", l)
+	}
+	cmd := exec.CommandContext(ctx, "td", args...)
+	cmd.Dir = projectPath
+	return cmd.Run()
+}
+
 // tdUsageContext provides instructions for agents to use td.
 const tdUsageContext = `## td Task Management
 
@@ -170,9 +189,15 @@ This project uses td for task management. Available commands:
 - Mark assigned: td assign TASK_ID
 - Mark complete: td complete TASK_ID
 - Add comment: td comment TASK_ID "message"
+- Add task: td add "title" --description "description" --label "nightshift"
 
 When working on a task:
 1. First run td assign TASK_ID to claim it
 2. Work on the task
 3. Run td complete TASK_ID when done
+
+For large tasks (Epics), you should:
+1. Read the epic description.
+2. Break it down into smaller, actionable sub-tasks.
+3. Use 'td add' to create these sub-tasks, tagging them with appropriate labels (and "nightshift" if you want them picked up by this tool).
 `

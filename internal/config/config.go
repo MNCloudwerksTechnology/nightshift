@@ -99,7 +99,7 @@ type CustomTaskConfig struct {
 	Type        string `mapstructure:"type"`        // Task type slug, e.g. "my-review"
 	Name        string `mapstructure:"name"`        // Human-readable name
 	Description string `mapstructure:"description"` // Agent prompt text
-	Category    string `mapstructure:"category"`    // One of: pr, analysis, options, safe, map, emergency
+	Category    string `mapstructure:"category"`    // One of: pr, analysis, options, safe, map, emergency, decomposition
 	CostTier    string `mapstructure:"cost_tier"`   // One of: low, medium, high, very-high
 	RiskLevel   string `mapstructure:"risk_level"`  // One of: low, medium, high
 	Interval    string `mapstructure:"interval"`    // Duration string, e.g. "48h"

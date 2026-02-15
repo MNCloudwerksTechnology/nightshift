@@ -305,8 +305,10 @@ func parseCategoryFilter(s string) (tasks.TaskCategory, error) {
 		return tasks.CategoryMap, nil
 	case "emergency":
 		return tasks.CategoryEmergency, nil
+	case "decomposition":
+		return tasks.CategoryDecomposition, nil
 	default:
-		return 0, fmt.Errorf("unknown category: %s (valid: pr, analysis, options, safe, map, emergency)", s)
+		return 0, fmt.Errorf("unknown category: %s (valid: pr, analysis, options, safe, map, emergency, decomposition)", s)
 	}
 }
 
@@ -361,6 +363,8 @@ func categoryShort(c tasks.TaskCategory) string {
 		return "Map"
 	case tasks.CategoryEmergency:
 		return "Emergency"
+	case tasks.CategoryDecomposition:
+		return "Decomp"
 	default:
 		return "?"
 	}

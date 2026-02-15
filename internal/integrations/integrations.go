@@ -6,6 +6,7 @@ import (
 	"context"
 
 	"github.com/marcus/nightshift/internal/config"
+	"github.com/marcus/nightshift/internal/tasks"
 )
 
 // Reader loads context and tasks from an integration source.
@@ -38,13 +39,14 @@ type Result struct {
 
 // TaskItem represents a task from an external source.
 type TaskItem struct {
-	ID          string            // Unique identifier (e.g., "td-abc123", "gh-42")
-	Title       string            // Task title
-	Description string            // Full description/body
-	Priority    int               // Priority (higher = more important)
-	Labels      []string          // Tags/labels
-	Source      string            // Source name (e.g., "td", "github")
-	Metadata    map[string]string // Source-specific fields
+	ID          string             // Unique identifier (e.g., "td-abc123", "gh-42")
+	Title       string             // Task title
+	Description string             // Full description/body
+	Priority    int                // Priority (higher = more important)
+	Category    tasks.TaskCategory // Category (e.g. PR, Analysis, Decomposition)
+	Labels      []string           // Tags/labels
+	Source      string             // Source name (e.g., "td", "github")
+	Metadata    map[string]string  // Source-specific fields
 }
 
 // Hint is a lightweight suggestion from a config file.

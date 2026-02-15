@@ -101,6 +101,10 @@ const (
 	// CategoryEmergency - "For when things go sideways"
 	// Artifacts you hope to never need.
 	CategoryEmergency
+
+	// CategoryDecomposition - "Break it down into smaller tasks"
+	// Epics or large features broken into actionable todos.
+	CategoryDecomposition
 )
 
 // String returns a human-readable description of the task category.
@@ -118,6 +122,8 @@ func (c TaskCategory) String() string {
 		return "Here's the map"
 	case CategoryEmergency:
 		return "For when things go sideways"
+	case CategoryDecomposition:
+		return "Break it down into smaller tasks"
 	default:
 		return "Unknown"
 	}
@@ -209,6 +215,11 @@ const (
 	TaskPostmortemGen TaskType = "postmortem-gen"
 )
 
+// Category 7: "Break it down into smaller tasks"
+const (
+	TaskEpicDecomposition TaskType = "epic-decomposition"
+)
+
 // TaskDefinition describes a built-in task type.
 type TaskDefinition struct {
 	Type              TaskType
@@ -236,6 +247,8 @@ func DefaultIntervalForCategory(cat TaskCategory) time.Duration {
 		return 168 * time.Hour // 7 days
 	case CategoryEmergency:
 		return 720 * time.Hour // 30 days
+	case CategoryDecomposition:
+		return 24 * time.Hour // Daily check
 	default:
 		return 168 * time.Hour // 7 days
 	}
@@ -803,6 +816,17 @@ Apply safe updates directly, and leave concise follow-ups for anything uncertain
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 720 * time.Hour,
+	},
+
+	// Category 7: "Break it down into smaller tasks"
+	TaskEpicDecomposition: {
+		Type:            TaskEpicDecomposition,
+		Category:        CategoryDecomposition,
+		Name:            "Epic Decomposition",
+		Description:     "Break down large Epics into actionable sub-tasks in td",
+		CostTier:        CostMedium,
+		RiskLevel:       RiskLow,
+		DefaultInterval: 24 * time.Hour,
 	},
 }
 
