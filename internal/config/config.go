@@ -61,7 +61,8 @@ type BudgetConfig struct {
 type ProvidersConfig struct {
 	Claude ProviderConfig `mapstructure:"claude"`
 	Codex  ProviderConfig `mapstructure:"codex"`
-	// Preference sets provider order (e.g., ["claude", "codex"]).
+	Ollama ProviderConfig `mapstructure:"ollama"`
+	// Preference sets provider order (e.g., ["claude", "codex", "ollama"]).
 	Preference []string `mapstructure:"preference"`
 }
 
@@ -69,6 +70,7 @@ type ProvidersConfig struct {
 type ProviderConfig struct {
 	Enabled  bool   `mapstructure:"enabled"`
 	DataPath string `mapstructure:"data_path"` // Path to provider data directory
+	Model    string `mapstructure:"model"`     // Model name (for Ollama)
 	// DangerouslySkipPermissions tells the CLI to skip interactive permission prompts.
 	DangerouslySkipPermissions bool `mapstructure:"dangerously_skip_permissions"`
 	// DangerouslyBypassApprovalsAndSandbox tells the CLI to bypass approvals and sandboxing.
@@ -243,7 +245,7 @@ func setDefaults(v *viper.Viper) {
 	v.SetDefault("budget.db_path", DefaultDBPath())
 
 	// Provider defaults
-	v.SetDefault("providers.preference", []string{"claude", "codex"})
+	v.SetDefault("providers.preference", []string{"claude", "codex", "ollama"})
 	v.SetDefault("providers.claude.enabled", true)
 	v.SetDefault("providers.claude.data_path", DefaultClaudeDataPath)
 	// SECURITY: Default to false to require explicit opt-in for permission bypassing
@@ -252,6 +254,8 @@ func setDefaults(v *viper.Viper) {
 	v.SetDefault("providers.codex.data_path", DefaultCodexDataPath)
 	// SECURITY: Default to false to require explicit opt-in for bypassing approvals/sandbox
 	v.SetDefault("providers.codex.dangerously_bypass_approvals_and_sandbox", false)
+	v.SetDefault("providers.ollama.enabled", true)
+	v.SetDefault("providers.ollama.model", "llama3")
 
 	// Logging defaults
 	v.SetDefault("logging.level", DefaultLogLevel)
@@ -403,7 +407,7 @@ func Validate(cfg *Config) error {
 			if name == "" {
 				continue
 			}
-			if name != "claude" && name != "codex" {
+			if name != "claude" && name != "codex" && name != "ollama" {
 				return fmt.Errorf("providers.preference contains unknown provider: %s", pref)
 			}
 			if seen[name] {
@@ -425,6 +429,7 @@ func validateCustomTasks(tasks []CustomTaskConfig) error {
 	validCategories := map[string]bool{
 		"pr": true, "analysis": true, "options": true,
 		"safe": true, "map": true, "emergency": true,
+		"decomposition": true,
 	}
 	validCostTiers := map[string]bool{
 		"low": true, "medium": true, "high": true, "very-high": true,
@@ -550,6 +555,8 @@ func (c *Config) ExpandedProviderPath(provider string) string {
 		return expandPath(c.Providers.Claude.DataPath)
 	case "codex":
 		return expandPath(c.Providers.Codex.DataPath)
+	case "ollama":
+		return expandPath(c.Providers.Ollama.DataPath)
 	default:
 		return ""
 	}
