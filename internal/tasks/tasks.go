@@ -729,7 +729,7 @@ var registry = map[TaskType]TaskDefinition{
 		Type:        TaskDocDrift,
 		Category:    CategoryAnalysis,
 		Name:        "Doc Drift Detector",
-		Description: "Systematically identify and report documentation that has drifted from code implementation",
+		Description: "Systematically identify and update documentation that has drifted from code implementation",
 		Scope:       "Documentation Quality - Accuracy and Consistency Monitoring",
 		DetailedInstructions: `1. Compare current documentation against actual code implementation to identify discrepancies
    2. Analyze API documentation, function signatures, parameter descriptions, and return values for alignment
@@ -739,9 +739,7 @@ var registry = map[TaskType]TaskDefinition{
    6. Monitor for deprecated features that are still referenced in documentation
    7. Validate that code examples in documentation actually work with current implementation
    8. Cross-reference configuration files, environment variables, and command-line options
-   9. Generate detailed reports highlighting specific drift instances with before/after comparisons
-   10. Categorize drift by severity (critical, high, medium, low) based on impact to users
-   11. Track documentation coverage metrics and trends over time to identify systemic issues
+   9. Update documentation where drift has been identified
 
    Drift detection criteria:
    - API signature mismatches between documentation and implementation
@@ -750,17 +748,10 @@ var registry = map[TaskType]TaskDefinition{
    - Missing documentation for newly added features or functions
    - Contradictory information across different documentation sources
    - Configuration option descriptions that don't match actual behavior`,
-		AcceptanceCriteria: `✓ Comprehensive documentation drift analysis completed across entire codebase
-✓ All identified drift instances categorized by severity and impact level
-✓ Detailed reports generated with specific examples of discrepancies and recommendations
-✓ Critical drift issues properly prioritized for immediate attention
-✓ Documentation coverage metrics tracked and trending toward improvement
-✓ Automated detection system implemented to continuously monitor for new drift
-✓ Generated reports include actionable items for documentation restoration
-✓ No false positives or unnecessary alerts generated during drift detection`,
-		CostTier:        CostMedium,
-		RiskLevel:       RiskLow,
-		DefaultInterval: 72 * time.Hour,
+		AcceptanceCriteria: `Drifted documentation has been updated according to the current implementation.`,
+		CostTier:           CostMedium,
+		RiskLevel:          RiskLow,
+		DefaultInterval:    72 * time.Hour,
 	},
 	TaskSemanticDiff: {
 		Type:        TaskSemanticDiff,
