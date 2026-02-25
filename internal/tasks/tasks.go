@@ -1573,73 +1573,297 @@ var registry = map[TaskType]TaskDefinition{
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskEdgeCaseEnum: {
-		Type:            TaskEdgeCaseEnum,
-		Category:        CategoryOptions,
-		Name:            "Edge-Case Enumerator",
-		Description:     "Enumerate potential edge cases",
+		Type:        TaskEdgeCaseEnum,
+		Category:    CategoryOptions,
+		Name:        "Edge-Case Enumerator",
+		Description: "Systematically identify and document potential edge cases that could affect system behavior",
+		Scope:       "Quality Assurance - Comprehensive Edge Case Analysis and Documentation",
+		DetailedInstructions: `1. Analyze system inputs, states, and operating conditions to identify potential edge case scenarios
+   2. Review existing code paths and identify boundary conditions that might not be handled properly
+   3. Examine input validation, data processing, and error handling routines for edge case coverage gaps
+   4. Evaluate system behavior under extreme conditions such as resource exhaustion, timeout scenarios, or concurrent access
+   5. Identify corner cases in algorithms, data structures, and business logic that could lead to unexpected behavior
+   6. Review error conditions and recovery mechanisms for robustness against unusual circumstances
+   7. Analyze user interaction patterns and identify unusual usage scenarios that could stress the system
+   8. Examine external dependencies and their failure modes that could affect system stability
+   9. Document identified edge cases with specific scenarios, expected behaviors, and potential failure points
+   10. Prioritize edge cases by likelihood of occurrence and potential impact on system reliability
+   11. Create test scenarios and validation criteria for each documented edge case to ensure proper handling
+
+   Edge case identification criteria:
+   - Boundary value conditions (min/max values, empty inputs, null values)
+   - Concurrent access and race condition scenarios
+   - Resource exhaustion and performance degradation conditions
+   - Network failure and external service unavailability
+   - Invalid input combinations and malformed data
+   - Time-based edge cases and temporal boundary conditions
+   - Permission and authorization boundary scenarios
+   - State transition edge cases in finite state machines`,
+		AcceptanceCriteria: `✓ Comprehensive edge case analysis completed with systematic identification of potential failure scenarios
+✓ All identified edge cases properly documented with specific scenarios and expected behaviors
+✓ Edge cases prioritized by probability of occurrence and impact severity
+✓ Test scenarios created for validating proper handling of each documented edge case
+✓ Generated documentation includes comprehensive edge case matrix with coverage assessment
+✓ No false positives or legitimate normal operation incorrectly classified as edge case
+✓ Edge case handling validated through appropriate testing and verification methods`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskErrorMsgImprove: {
-		Type:            TaskErrorMsgImprove,
-		Category:        CategoryOptions,
-		Name:            "Error-Message Improver",
-		Description:     "Suggest better error messages",
+		Type:        TaskErrorMsgImprove,
+		Category:    CategoryOptions,
+		Name:        "Error-Message Improver",
+		Description: "Analyze and enhance error messages to improve user understanding and debugging effectiveness",
+		Scope:       "User Experience - Error Communication and Debugging Enhancement",
+		DetailedInstructions: `1. Review existing error messages across the codebase for clarity, helpfulness, and actionable guidance
+   2. Analyze error message patterns and identify common issues such as technical jargon, lack of context, or insufficient troubleshooting steps
+   3. Evaluate error messages against user personas and their technical proficiency levels
+   4. Identify error messages that lack sufficient context about the root cause or potential solutions
+   5. Review error categorization and severity levels to ensure appropriate classification
+   6. Assess error message formatting and consistency across different components and systems
+   7. Analyze user feedback and support ticket data to identify commonly confusing or unhelpful error messages
+   8. Document specific improvement recommendations for each problematic error message
+   9. Create templates and guidelines for consistent, helpful error message creation
+   10. Prioritize error message improvements based on user impact and frequency of occurrence
+   11. Validate suggested improvements through user testing or simulation of error scenarios
+
+   Error message enhancement criteria:
+   - Clarity and readability for target user audience
+   - Specificity about root cause and contextual information
+   - Actionable steps for users to resolve the issue
+   - Consistent formatting and terminology across the system
+   - Appropriate severity levels and categorization
+   - Technical depth balanced with user accessibility
+   - Language that reduces user frustration and confusion`,
+		AcceptanceCriteria: `✓ Comprehensive error message analysis completed with identification of improvement opportunities
+✓ All problematic error messages properly documented with specific enhancement recommendations
+✓ Suggested improvements validated for clarity, helpfulness, and user-friendliness
+✓ Error message templates and guidelines created for consistent implementation
+✓ Prioritized improvement list based on user impact and frequency of occurrence
+✓ Generated recommendations include before/after examples and implementation guidance
+✓ No false positives or legitimate error messages incorrectly flagged for improvement`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskSLOSuggester: {
-		Type:            TaskSLOSuggester,
-		Category:        CategoryOptions,
-		Name:            "SLO/SLA Candidate Suggester",
-		Description:     "Suggest SLO/SLA candidates",
+		Type:        TaskSLOSuggester,
+		Category:    CategoryOptions,
+		Name:        "SLO/SLA Candidate Suggester",
+		Description: "Identify and suggest appropriate Service Level Objectives and Agreements for system components",
+		Scope:       "Operations - Service Level Management and Performance Targeting",
+		DetailedInstructions: `1. Analyze system components, user workflows, and business requirements to identify potential SLO candidates
+   2. Evaluate system performance metrics, availability requirements, and user experience factors
+   3. Review existing monitoring and alerting systems to determine what can be measured reliably
+   4. Assess business impact and user sensitivity to different system failures or performance issues
+   5. Identify critical paths and dependencies that could affect overall service delivery
+   6. Analyze historical performance data and incident patterns to establish realistic targets
+   7. Evaluate competitive benchmarks and industry standards for relevant service metrics
+   8. Document suggested SLOs with clear definitions, measurement methods, and target thresholds
+   9. Prioritize SLO candidates based on business importance, user impact, and technical feasibility
+   10. Create implementation guidance for establishing monitoring and alerting for suggested SLOs
+   11. Establish criteria for regular review and adjustment of SLO targets based on changing requirements
+
+   SLO candidate identification criteria:
+   - Critical user-facing functionality and business processes
+   - System availability and uptime requirements
+   - Response time and performance benchmarks
+   - Error rate and reliability thresholds
+   - Data consistency and integrity requirements
+   - Throughput and capacity utilization metrics
+   - Customer satisfaction and SLA compliance indicators`,
+		AcceptanceCriteria: `✓ Comprehensive SLO candidate analysis completed with systematic identification of appropriate service metrics
+✓ All suggested SLOs properly defined with clear targets, measurement methods, and business justification
+✓ SLO prioritization completed based on business impact and user sensitivity
+✓ Implementation guidance provided for establishing monitoring and alerting systems
+✓ Generated recommendations include realistic targets based on historical data and industry standards
+✓ SLO selection validated for technical feasibility and measurable outcomes
+✓ No false positives or legitimate metrics incorrectly excluded from SLO consideration`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskUXCopySharpener: {
-		Type:            TaskUXCopySharpener,
-		Category:        CategoryOptions,
-		Name:            "UX Copy Sharpener",
-		Description:     "Improve user-facing text",
+		Type:        TaskUXCopySharpener,
+		Category:    CategoryOptions,
+		Name:        "UX Copy Sharpener",
+		Description: "Analyze and refine user-facing text to improve clarity, consistency, and user experience",
+		Scope:       "User Experience - Text Quality and Communication Optimization",
+		DetailedInstructions: `1. Review all user-facing text including UI labels, error messages, help text, and documentation content
+   2. Analyze text for clarity, conciseness, and alignment with user mental models
+   3. Evaluate consistency of terminology, tone, and style across different interfaces and documentation
+   4. Identify ambiguous or confusing language that could lead to user misunderstanding
+   5. Review text for accessibility considerations including screen reader compatibility and readability
+   6. Analyze user feedback and support data to identify frequently misunderstood or problematic text
+   7. Assess text for cultural appropriateness and localization readiness
+   8. Evaluate messaging for emotional resonance and user engagement potential
+   9. Document specific improvement recommendations with before/after examples
+   10. Create style guides and templates for consistent text creation and maintenance
+   11. Prioritize text improvements based on user impact and frequency of encounter
+
+   UX copy enhancement criteria:
+   - Clarity and ease of understanding for target user audience
+   - Consistent terminology and messaging across all interfaces
+   - Accessibility compliance and readability standards
+   - Cultural appropriateness and internationalization readiness
+   - Conciseness without sacrificing important information
+   - Emotional resonance and positive user engagement
+   - Action-oriented language that guides user behavior`,
+		AcceptanceCriteria: `✓ Comprehensive UX copy analysis completed with identification of improvement opportunities
+✓ All problematic text elements properly documented with specific enhancement recommendations
+✓ Suggested improvements validated for clarity, consistency, and user experience benefits
+✓ Style guides and templates created for maintaining text quality standards
+✓ Prioritized improvement list based on user impact and frequency of user encounter
+✓ Generated recommendations include before/after examples and implementation guidance
+✓ No false positives or legitimate text correctly identified as needing improvement`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskA11yLint: {
-		Type:            TaskA11yLint,
-		Category:        CategoryOptions,
-		Name:            "Accessibility Linting",
-		Description:     "Non-checkbox accessibility analysis",
+		Type:        TaskA11yLint,
+		Category:    CategoryOptions,
+		Name:        "Accessibility Linting",
+		Description: "Perform comprehensive accessibility analysis beyond checkbox validation",
+		Scope:       "Accessibility - Advanced Accessibility Compliance and Quality Assurance",
+		DetailedInstructions: `1. Conduct in-depth accessibility analysis of user interfaces and digital experiences
+   2. Review WCAG compliance beyond basic checkbox checks for color contrast, keyboard navigation, and screen reader compatibility
+   3. Analyze semantic HTML structure and proper use of ARIA attributes for dynamic content
+   4. Evaluate form accessibility including proper labeling, error handling, and input validation
+   5. Assess multimedia content for captions, transcripts, and alternative text requirements
+   6. Review interactive elements for proper focus management and keyboard operability
+   7. Analyze page structure and heading hierarchy for logical navigation and content organization
+   8. Evaluate color scheme and contrast ratios for visually impaired users
+   9. Document accessibility issues with specific examples, impact assessment, and remediation guidance
+   10. Create comprehensive accessibility improvement recommendations with prioritization
+   11. Establish ongoing accessibility monitoring and validation processes
+
+   Advanced accessibility evaluation criteria:
+   - Semantic HTML structure and proper element semantics
+   - ARIA implementation for dynamic content and complex widgets
+   - Keyboard navigation and focus management consistency
+   - Screen reader compatibility and auditory feedback
+   - Color contrast ratios and visual accessibility
+   - Form accessibility and input validation feedback
+   - Multimedia accessibility including captions and transcripts`,
+		AcceptanceCriteria: `✓ Comprehensive accessibility analysis completed with detailed identification of advanced accessibility issues
+✓ All accessibility problems properly documented with specific examples and impact assessment
+✓ Advanced accessibility compliance validated beyond basic checklist requirements
+✓ Suggested improvements prioritized by severity and user impact
+✓ Generated recommendations include technical implementation guidance and remediation steps
+✓ Accessibility standards compliance verified against WCAG and related guidelines
+✓ No false positives or legitimate accessibility features incorrectly flagged as issues`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskServiceAdvisor: {
-		Type:            TaskServiceAdvisor,
-		Category:        CategoryOptions,
-		Name:            "Should This Be a Service Advisor",
-		Description:     "Analyze service boundary decisions",
+		Type:        TaskServiceAdvisor,
+		Category:    CategoryOptions,
+		Name:        "Should This Be a Service Advisor",
+		Description: "Analyze and evaluate whether components should be separated into distinct services based on architectural principles",
+		Scope:       "Architecture - Service Boundaries and Microservices Analysis",
+		DetailedInstructions: `1. Analyze system components and their dependencies to evaluate service boundary candidates
+   2. Review business domain boundaries and functional cohesion to identify natural service divisions
+   3. Assess data ownership, access patterns, and data consistency requirements for service separation
+   4. Evaluate scalability requirements and independent deployment needs for different system parts
+   5. Analyze team structure and ownership patterns for alignment with service boundaries
+   6. Review communication patterns and coupling between components for loose coupling opportunities
+   7. Assess operational complexity and maintenance burden for different system parts
+   8. Evaluate security and isolation requirements that would benefit from service separation
+   9. Document architectural recommendations with specific justification for service boundaries
+   10. Create comparative analysis of monolithic vs. microservice approaches for identified candidates
+   11. Provide implementation guidance for service decomposition and migration strategies
+
+   Service boundary evaluation criteria:
+   - Business domain coherence and functional independence
+   - Data ownership and consistency requirements
+   - Scalability and deployment autonomy needs
+   - Team structure and ownership alignment
+   - Communication patterns and coupling complexity
+   - Security and isolation requirements
+   - Operational complexity and maintenance burden`,
+		AcceptanceCriteria: `✓ Comprehensive service boundary analysis completed with systematic evaluation of component separation opportunities
+✓ All architectural recommendations properly justified with business and technical rationale
+✓ Service boundary candidates identified with clear justification for separation
+✓ Comparative analysis provided for monolithic vs. microservice approaches
+✓ Implementation guidance offered for service decomposition and migration
+✓ Generated recommendations include impact assessment and migration complexity estimates
+✓ No false positives or legitimate monolithic components incorrectly identified as service candidates`,
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskOwnershipBoundary: {
-		Type:            TaskOwnershipBoundary,
-		Category:        CategoryOptions,
-		Name:            "Ownership Boundary Suggester",
-		Description:     "Suggest code ownership boundaries",
+		Type:        TaskOwnershipBoundary,
+		Category:    CategoryOptions,
+		Name:        "Ownership Boundary Suggester",
+		Description: "Analyze codebase structure and suggest optimal ownership boundaries for team organization",
+		Scope:       "Team Organization - Code Ownership and Team Structure Optimization",
+		DetailedInstructions: `1. Analyze codebase structure, dependencies, and architectural patterns to identify natural ownership boundaries
+   2. Review component coupling and interdependencies to determine logical groupings
+   3. Evaluate team expertise and specialization patterns against codebase structure
+   4. Assess development workflow and collaboration patterns for ownership alignment
+   5. Analyze testing and deployment practices for team-based organization opportunities
+   6. Review documentation and knowledge sharing patterns for ownership clarity
+   7. Evaluate security and access control requirements for ownership segmentation
+   8. Document ownership boundary recommendations with clear justification and benefits
+   9. Create mapping of current ownership to suggested boundaries with transition guidance
+   10. Prioritize ownership boundary changes based on team productivity and development efficiency
+   11. Establish governance processes for ongoing ownership boundary maintenance and evolution
+
+   Ownership boundary evaluation criteria:
+   - Component cohesion and functional grouping
+   - Team expertise alignment and specialization
+   - Development workflow and collaboration patterns
+   - Testing and deployment practice alignment
+   - Security and access control requirements
+   - Documentation and knowledge sharing patterns
+   - Team size and organizational structure considerations`,
+		AcceptanceCriteria: `✓ Comprehensive ownership boundary analysis completed with systematic identification of optimal team structures
+✓ All ownership boundary recommendations properly documented with clear justification and benefits
+✓ Team structure alignment validated with current expertise and development patterns
+✓ Transition guidance provided for moving from current to suggested ownership model
+✓ Generated recommendations include impact assessment and implementation timeline
+✓ Ownership boundaries prioritized by team productivity and development efficiency improvements
+✓ No false positives or legitimate code organization patterns incorrectly identified as ownership issues`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskOncallEstimator: {
-		Type:            TaskOncallEstimator,
-		Category:        CategoryOptions,
-		Name:            "Oncall Load Estimator",
-		Description:     "Estimate oncall load from code changes",
+		Type:        TaskOncallEstimator,
+		Category:    CategoryOptions,
+		Name:        "Oncall Load Estimator",
+		Description: "Analyze code changes and estimate on-call workload impact for operational teams",
+		Scope:       "Operations - Incident Response and On-call Load Management",
+		DetailedInstructions: `1. Analyze code changes to identify potential operational impacts and incident triggers
+   2. Review system architecture and component dependencies to assess failure propagation risks
+   3. Evaluate monitoring and alerting coverage for newly introduced or modified components
+   4. Assess complexity of changes and potential for introducing new failure modes
+   5. Analyze deployment patterns and rollback procedures for operational impact assessment
+   6. Review error handling and recovery mechanisms for resilience to failures
+   7. Evaluate system performance characteristics and resource utilization changes
+   8. Document estimated on-call workload with specific incident types and response requirements
+   9. Create risk scoring for different types of changes based on operational impact
+   10. Provide recommendations for reducing on-call burden through better monitoring or automation
+   11. Establish baseline metrics and tracking for on-call workload trends and improvements
+
+   On-call load assessment criteria:
+   - Incident probability and severity for different change types
+   - Monitoring coverage and alerting effectiveness for new components
+   - Complexity of changes and potential failure modes introduction
+   - Deployment and rollback procedure complexity
+   - System performance impact and resource utilization changes
+   - Error handling and recovery mechanism robustness`,
+		AcceptanceCriteria: `✓ Comprehensive on-call load analysis completed with systematic estimation of operational impact
+✓ All code changes properly evaluated for incident probability and severity
+✓ Estimated on-call workload documented with specific incident types and response requirements
+✓ Risk scoring provided for different change categories based on operational impact
+✓ Recommendations delivered for reducing on-call burden through monitoring or automation
+✓ Generated estimates include confidence intervals and uncertainty ranges
+✓ No false positives or legitimate changes incorrectly estimated as high on-call burden`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
@@ -1647,46 +1871,182 @@ var registry = map[TaskType]TaskDefinition{
 
 	// Category 4: "I tried it safely"
 	TaskMigrationRehearsal: {
-		Type:            TaskMigrationRehearsal,
-		Category:        CategorySafe,
-		Name:            "Migration Rehearsal Runner",
-		Description:     "Rehearse migrations without side effects",
+		Type:        TaskMigrationRehearsal,
+		Category:    CategorySafe,
+		Name:        "Migration Rehearsal Runner",
+		Description: "Execute migration rehearsals without side effects to validate migration processes and identify potential issues",
+		Scope:       "Deployment - Safe Migration Validation and Risk Mitigation",
+		DetailedInstructions: `1. Plan and execute controlled migration rehearsals in isolated environments
+   2. Simulate production-like conditions to validate migration procedures and rollback strategies
+   3. Execute data migration steps without affecting live systems or user data
+   4. Validate that all migration dependencies and prerequisites are properly satisfied
+   5. Test rollback procedures to ensure quick recovery in case of migration failures
+   6. Verify that migration completes successfully and produces expected results
+   7. Document any issues discovered during rehearsal and create remediation plans
+   8. Validate that migration process meets performance and reliability requirements
+   9. Assess impact on system availability and user experience during migration
+   10. Create comprehensive rehearsal reports with findings, recommendations, and success metrics
+   11. Establish best practices and lessons learned for future migration planning
+
+   Migration rehearsal validation criteria:
+   - Successful execution of full migration process without side effects
+   - Proper handling of data integrity and consistency during migration
+   - Effective rollback procedures that restore system to pre-migration state
+   - Performance and reliability validation under simulated production loads
+   - User experience impact assessment during migration window
+   - Dependency and prerequisite validation for successful execution`,
+		AcceptanceCriteria: `✓ Comprehensive migration rehearsal completed with full process validation
+✓ All migration steps executed successfully without affecting production systems
+✓ Rollback procedures validated and proven effective for recovery scenarios
+✓ Data integrity and consistency verified throughout migration process
+✓ Performance and reliability requirements met during rehearsal execution
+✓ Generated reports include detailed findings, issues discovered, and recommendations
+✓ Migration process refined based on rehearsal results and identified improvements
+✓ No production-side effects or unintended consequences during rehearsal`,
 		CostTier:        CostVeryHigh,
 		RiskLevel:       RiskHigh,
 		DefaultInterval: 336 * time.Hour,
 	},
 	TaskContractFuzzer: {
-		Type:            TaskContractFuzzer,
-		Category:        CategorySafe,
-		Name:            "Integration Contract Fuzzer",
-		Description:     "Fuzz test integration contracts",
+		Type:        TaskContractFuzzer,
+		Category:    CategorySafe,
+		Name:        "Integration Contract Fuzzer",
+		Description: "Perform extensive fuzz testing on integration contracts to identify edge cases and validation issues",
+		Scope:       "Testing - Integration Contract Robustness and Validation",
+		DetailedInstructions: `1. Design and execute comprehensive fuzz testing scenarios for integration contracts
+   2. Generate invalid, malformed, or edge-case inputs to test contract validation mechanisms
+   3. Test boundary conditions and extreme values for contract parameters and data structures
+   4. Validate that contracts properly handle unexpected inputs and gracefully reject invalid data
+   5. Test contract behavior under stress conditions and high-volume scenarios
+   6. Verify that contract responses are consistent and predictable for all valid inputs
+   7. Document any contract vulnerabilities or validation gaps discovered during testing
+   8. Analyze contract error handling and ensure appropriate error responses are returned
+   9. Validate that contract security measures prevent malicious input exploitation
+   10. Create comprehensive test reports with findings, impact assessment, and remediation recommendations
+   11. Establish ongoing contract fuzz testing as part of continuous integration pipeline
+
+   Contract fuzz testing criteria:
+   - Validity checking for all contract parameters and data structures
+   - Boundary condition testing for maximum/minimum values and limits
+   - Malformed input handling and graceful error responses
+   - Stress testing under high-volume and concurrent scenarios
+   - Security validation against injection attacks and malicious inputs
+   - Consistency and predictability of contract responses`,
+		AcceptanceCriteria: `✓ Comprehensive contract fuzz testing completed with extensive edge case validation
+✓ All contract validation mechanisms tested against invalid and malformed inputs
+✓ Identified vulnerabilities and validation gaps properly documented with impact assessment
+✓ Contract error handling validated for appropriate and consistent responses
+✓ Security measures tested against potential exploitation scenarios
+✓ Generated reports include detailed test results, findings, and remediation recommendations
+✓ Contract robustness validated under stress and concurrent usage conditions`,
 		CostTier:        CostVeryHigh,
 		RiskLevel:       RiskHigh,
 		DefaultInterval: 336 * time.Hour,
 	},
 	TaskGoldenPath: {
-		Type:            TaskGoldenPath,
-		Category:        CategorySafe,
-		Name:            "Golden-Path Recorder",
-		Description:     "Record golden path test scenarios",
+		Type:        TaskGoldenPath,
+		Category:    CategorySafe,
+		Name:        "Golden-Path Recorder",
+		Description: "Record and validate golden path test scenarios to ensure core user journeys work as intended",
+		Scope:       "Testing - Core User Journey Validation and Regression Prevention",
+		DetailedInstructions: `1. Identify and document core user journeys and business-critical workflows
+   2. Record successful execution paths for these golden paths in test environments
+   3. Validate that all golden path scenarios execute without errors or unexpected behavior
+   4. Monitor golden paths for regressions after code changes or system updates
+   5. Create automated test recordings that capture successful user interactions
+   6. Validate that all dependencies and integrations work correctly in golden path scenarios
+   7. Document any deviations from expected behavior and root cause analysis
+   8. Establish baseline performance metrics for golden path execution
+   9. Create alerts for golden path failures or performance degradation
+   10. Generate comprehensive golden path reports with execution status and quality metrics
+   11. Implement continuous monitoring to ensure golden paths remain valid over time
+
+   Golden path validation criteria:
+   - Core user journey completeness and correctness
+   - Dependency and integration validation in critical workflows
+   - Performance and reliability under normal operating conditions
+   - Error handling and graceful degradation for optional components
+   - Security and access control validation in user workflows
+   - Cross-system integration and data flow validation`,
+		AcceptanceCriteria: `✓ Comprehensive golden path recording completed for all critical user journeys
+✓ All golden path scenarios validated for successful execution without errors
+✓ Regression detection implemented for monitoring golden path stability
+✓ Performance baseline established for core user workflows
+✓ Generated reports include execution status, performance metrics, and quality indicators
+✓ Alerts configured for golden path failures or performance degradation
+✓ Golden path validation integrated into continuous testing and monitoring`,
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 336 * time.Hour,
 	},
 	TaskPerfProfile: {
-		Type:            TaskPerfProfile,
-		Category:        CategorySafe,
-		Name:            "Performance Profiling Runs",
-		Description:     "Run performance profiling",
+		Type:        TaskPerfProfile,
+		Category:    CategorySafe,
+		Name:        "Performance Profiling Runs",
+		Description: "Execute comprehensive performance profiling to identify bottlenecks and optimization opportunities",
+		Scope:       "Performance Engineering - System Performance Analysis and Optimization",
+		DetailedInstructions: `1. Execute detailed performance profiling across different system components and workflows
+   2. Measure CPU utilization, memory consumption, and I/O operations for key processes
+   3. Analyze execution time and resource usage patterns for different code paths
+   4. Identify performance bottlenecks and resource contention issues
+   5. Validate that performance requirements are met under expected load conditions
+   6. Compare performance metrics before and after code changes or system modifications
+   7. Document performance characteristics and identify optimization opportunities
+   8. Validate that performance improvements don't introduce regressions or side effects
+   9. Create performance baselines and establish monitoring for ongoing performance tracking
+   10. Generate detailed performance analysis reports with recommendations for optimization
+   11. Implement performance monitoring as part of continuous integration and deployment pipeline
+
+   Performance profiling criteria:
+   - CPU utilization and execution time analysis for critical code paths
+   - Memory consumption and garbage collection patterns
+   - I/O operations and network latency measurements
+   - Database query performance and optimization opportunities
+   - Resource contention and thread synchronization analysis
+   - Scalability and throughput under varying load conditions`,
+		AcceptanceCriteria: `✓ Comprehensive performance profiling completed across all critical system components
+✓ All performance bottlenecks and resource issues properly identified and documented
+✓ Performance requirements validated under expected load conditions
+✓ Generated reports include detailed metrics, analysis, and optimization recommendations
+✓ Performance baselines established for ongoing monitoring and tracking
+✓ Regressions validated and prevented through performance testing
+✓ Profiling results integrated into continuous monitoring and optimization processes`,
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 336 * time.Hour,
 	},
 	TaskAllocationProfile: {
-		Type:            TaskAllocationProfile,
-		Category:        CategorySafe,
-		Name:            "Allocation/Hot-Path Profiling",
-		Description:     "Profile memory allocation and hot paths",
+		Type:        TaskAllocationProfile,
+		Category:    CategorySafe,
+		Name:        "Allocation/Hot-Path Profiling",
+		Description: "Profile memory allocation patterns and hot paths to optimize resource usage and performance",
+		Scope:       "Performance Engineering - Memory and Hot Path Optimization",
+		DetailedInstructions: `1. Profile memory allocation patterns to identify inefficient or excessive memory usage
+   2. Analyze hot paths and frequently executed code sections for performance optimization
+   3. Measure object creation, garbage collection, and memory pressure patterns
+   4. Identify memory leaks, object pooling opportunities, and inefficient data structures
+   5. Analyze hot path execution time and identify optimization candidates
+   6. Validate that memory usage patterns align with system requirements and constraints
+   7. Document memory allocation characteristics and performance implications
+   8. Create recommendations for memory optimization and hot path improvements
+   9. Verify that optimizations don't introduce new performance regressions or correctness issues
+   10. Establish memory profiling as part of regular performance monitoring
+   11. Generate detailed allocation and hot path analysis reports with optimization guidance
+
+   Allocation and hot path profiling criteria:
+   - Memory allocation frequency and object lifetime patterns
+   - Garbage collection impact and memory pressure analysis
+   - Hot path execution time and resource consumption
+   - Object pooling and reuse opportunities
+   - Data structure efficiency and memory layout optimization
+   - Cache locality and memory access pattern analysis`,
+		AcceptanceCriteria: `✓ Comprehensive memory allocation and hot path profiling completed with detailed analysis
+✓ All memory inefficiencies and hot path bottlenecks properly identified and documented
+✓ Memory usage patterns validated against system requirements and constraints
+✓ Generated reports include allocation analysis, hot path metrics, and optimization recommendations
+✓ Memory optimization opportunities identified and prioritized by impact
+✓ Performance improvements validated without introducing regressions
+✓ Profiling results integrated into ongoing performance monitoring and optimization`,
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 336 * time.Hour,
@@ -1694,64 +2054,253 @@ var registry = map[TaskType]TaskDefinition{
 
 	// Category 5: "Here's the map"
 	TaskVisibilityInstrument: {
-		Type:            TaskVisibilityInstrument,
-		Category:        CategoryMap,
-		Name:            "Visibility Instrumentor",
-		Description:     "Instrument code for observability",
+		Type:        TaskVisibilityInstrument,
+		Category:    CategoryMap,
+		Name:        "Visibility Instrumentor",
+		Description: "Instrument code with comprehensive observability metrics and tracing to improve system transparency",
+		Scope:       "Observability - System Transparency and Monitoring Enhancement",
+		DetailedInstructions: `1. Analyze system components and identify key observability entry points for instrumentation
+   2. Implement comprehensive metrics collection for critical system dimensions and performance indicators
+   3. Add tracing and distributed tracing capabilities to track requests and data flow across services
+   4. Instrument key business transactions and user journeys for end-to-end visibility
+   5. Add structured logging with consistent formatting and key metadata for troubleshooting
+   6. Validate that instrumentation doesn't introduce significant performance overhead
+   7. Ensure that all instrumented components provide meaningful insights for debugging and monitoring
+   8. Document instrumentation patterns and provide guidelines for future observability additions
+   9. Test instrumented components to verify proper data collection and reporting
+   10. Create dashboards and alerting rules based on instrumented metrics and traces
+   11. Establish ongoing maintenance and evolution processes for observability instrumentation
+
+   Observability instrumentation criteria:
+   - Comprehensive metrics collection for system health and performance
+   - Distributed tracing for request flow and latency analysis
+   - Structured logging with consistent format and relevant metadata
+   - Business transaction monitoring and user journey tracking
+   - Performance overhead validation and optimization
+   - Alerting and dashboard integration for actionable insights`,
+		AcceptanceCriteria: `✓ Comprehensive observability instrumentation completed with systematic coverage of key system components
+✓ All instrumented components provide meaningful insights for system monitoring and troubleshooting
+✓ Performance overhead validated and minimized for instrumentation impact
+✓ Generated reports include instrumentation coverage, metrics collected, and monitoring dashboards
+✓ Instrumentation patterns documented with clear guidelines for future additions
+✓ Alerting and dashboard integration established for actionable observability
+✓ No performance regressions or correctness issues introduced through instrumentation`,
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskRepoTopology: {
-		Type:            TaskRepoTopology,
-		Category:        CategoryMap,
-		Name:            "Repo Topology Visualizer",
-		Description:     "Visualize repository structure",
+		Type:        TaskRepoTopology,
+		Category:    CategoryMap,
+		Name:        "Repo Topology Visualizer",
+		Description: "Analyze and visualize repository structure to understand component relationships and dependencies",
+		Scope:       "Architecture - Repository Structure Analysis and Visualization",
+		DetailedInstructions: `1. Analyze repository structure and file organization patterns
+   2. Map component dependencies and architectural relationships between modules
+   3. Identify code reuse patterns and shared components across the codebase
+   4. Visualize repository topology to reveal architectural insights and potential issues
+   5. Identify tightly coupled components that may need refactoring or separation
+   6. Analyze module boundaries and assess architectural coherence
+   7. Document repository structure and its alignment with business domains or technical layers
+   8. Create visual representations showing component relationships and data flow
+   9. Identify potential architectural smells or anti-patterns in repository organization
+   10. Generate reports with repository structure analysis and improvement recommendations
+   11. Establish ongoing repository structure monitoring and evolution processes
+
+   Repository topology analysis criteria:
+   - Component dependency relationships and coupling strength
+   - Module boundaries and architectural layering
+   - Code reuse patterns and shared component usage
+   - Repository structure alignment with business domains
+   - Tight coupling and architectural smell identification
+   - Component cohesion and separation of concerns`,
+		AcceptanceCriteria: `✓ Comprehensive repository topology analysis completed with detailed visualization of component relationships
+✓ All architectural insights properly documented with visual representations and analysis
+✓ Repository structure validated for alignment with business domains and technical layers
+✓ Identified architectural issues and improvement opportunities clearly documented
+✓ Generated reports include topology diagrams, dependency analysis, and structural recommendations
+✓ Repository structure evolution processes established for ongoing monitoring
+✓ No false positives or legitimate structural patterns incorrectly identified as issues`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskPermissionsMapper: {
-		Type:            TaskPermissionsMapper,
-		Category:        CategoryMap,
-		Name:            "Permissions/Auth Surface Mapper",
-		Description:     "Map permissions and auth surfaces",
+		Type:        TaskPermissionsMapper,
+		Category:    CategoryMap,
+		Name:        "Permissions/Auth Surface Mapper",
+		Description: "Map and analyze permission and authentication surfaces to ensure proper access control and security",
+		Scope:       "Security - Access Control and Authorization Analysis",
+		DetailedInstructions: `1. Analyze all authentication and authorization points throughout the system
+   2. Map user roles, permissions, and access control mechanisms across components
+   3. Identify all entry points and interfaces that require authentication or authorization
+   4. Review access control policies and validate that they're properly enforced
+   5. Analyze privilege escalation paths and potential security gaps
+   6. Evaluate session management and token handling for security best practices
+   7. Document all authentication and authorization surfaces with their security properties
+   8. Validate that access controls align with business requirements and security policies
+   9. Identify potential authorization bypasses or insecure direct object references
+   10. Create comprehensive access control maps and security boundary documentation
+   11. Establish ongoing monitoring and review processes for authorization surfaces
+
+   Permissions and authentication mapping criteria:
+   - All authentication entry points and interfaces
+   - User role definitions and permission assignments
+   - Access control policy enforcement and validation
+   - Session management and token security practices
+   - Privilege escalation paths and potential security gaps
+   - Authorization boundaries and data access restrictions`,
+		AcceptanceCriteria: `✓ Comprehensive permissions and authentication surface mapping completed with detailed access control analysis
+✓ All authentication and authorization points properly identified and documented
+✓ Access control policies validated for proper enforcement and alignment with security requirements
+✓ Security gaps and potential bypasses properly identified and documented
+✓ Generated reports include access control maps, permission matrices, and security boundary documentation
+✓ Authorization boundaries validated for proper data access restrictions
+✓ No false positives or legitimate access control mechanisms incorrectly flagged as security issues`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskDataLifecycle: {
-		Type:            TaskDataLifecycle,
-		Category:        CategoryMap,
-		Name:            "Data Lifecycle Tracer",
-		Description:     "Trace data lifecycle through the system",
+		Type:        TaskDataLifecycle,
+		Category:    CategoryMap,
+		Name:        "Data Lifecycle Tracer",
+		Description: "Trace and analyze data flow and lifecycle through the system to ensure proper handling and management",
+		Scope:       "Data Management - Data Flow and Lifecycle Analysis",
+		DetailedInstructions: `1. Trace data flow from creation through storage, processing, and eventual disposal
+   2. Analyze data lifecycle stages including ingestion, transformation, storage, and archival
+   3. Map data ownership and responsibility across different system components
+   4. Identify data lineage and provenance for auditing and compliance purposes
+   5. Analyze data retention policies and ensure proper data lifecycle management
+   6. Review data security measures and access controls throughout the data lifecycle
+   7. Document data handling practices and identify potential data quality or privacy issues
+   8. Validate that data lifecycle processes align with business requirements and regulations
+   9. Identify data dependencies and potential impact of data changes on system behavior
+   10. Create comprehensive data lifecycle maps and documentation
+   11. Establish monitoring and governance processes for ongoing data lifecycle management
+
+   Data lifecycle analysis criteria:
+   - Data ingestion, processing, and storage patterns
+   - Data ownership and responsibility mapping
+   - Data lineage and provenance tracking
+   - Data retention and disposal policies
+   - Data security and access control throughout lifecycle
+   - Data quality and integrity validation processes`,
+		AcceptanceCriteria: `✓ Comprehensive data lifecycle analysis completed with detailed tracing of data flow and management
+✓ All data lifecycle stages properly documented with ownership and responsibility mapping
+✓ Data lineage and provenance properly tracked for compliance and auditing
+✓ Data retention policies validated for alignment with business requirements and regulations
+✓ Generated reports include data lifecycle maps, ownership documentation, and compliance analysis
+✓ Data quality and security measures validated throughout the data lifecycle
+✓ No false positives or legitimate data handling practices incorrectly identified as issues`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskFeatureFlagMonitor: {
-		Type:            TaskFeatureFlagMonitor,
-		Category:        CategoryMap,
-		Name:            "Feature Flag Lifecycle Monitor",
-		Description:     "Monitor feature flag usage and lifecycle",
+		Type:        TaskFeatureFlagMonitor,
+		Category:    CategoryMap,
+		Name:        "Feature Flag Lifecycle Monitor",
+		Description: "Monitor feature flag usage and lifecycle to ensure proper feature management and deployment control",
+		Scope:       "Feature Management - Feature Flag Governance and Lifecycle Tracking",
+		DetailedInstructions: `1. Monitor feature flag usage patterns and adoption rates across different user segments
+   2. Track feature flag lifecycles from creation through activation, deactivation, and eventual removal
+   3. Analyze feature flag performance metrics and impact on system behavior
+   4. Identify unused or stale feature flags that should be cleaned up
+   5. Monitor feature flag rollouts and validate proper gradual deployment strategies
+   6. Track feature flag dependencies and impact on system components
+   7. Document feature flag usage and governance practices for compliance and audit purposes
+   8. Validate that feature flag configurations align with deployment strategies and release cycles
+   9. Identify potential issues with feature flag implementation or configuration
+   10. Create comprehensive feature flag usage reports and lifecycle tracking dashboards
+   11. Establish ongoing monitoring and governance processes for feature flag management
+
+   Feature flag monitoring criteria:
+   - Usage patterns and adoption rates across user segments
+   - Feature flag lifecycle tracking and status management
+   - Performance impact and system behavior with feature flags enabled
+   - Unused or stale flag identification and cleanup opportunities
+   - Gradual rollout validation and deployment strategy compliance
+   - Feature flag dependencies and impact analysis`,
+		AcceptanceCriteria: `✓ Comprehensive feature flag monitoring completed with detailed usage and lifecycle tracking
+✓ All feature flags properly monitored for usage patterns and lifecycle status
+✓ Unused or stale flags identified and documented with cleanup recommendations
+✓ Feature flag rollouts validated for proper gradual deployment strategies
+✓ Generated reports include usage analytics, lifecycle tracking, and governance documentation
+✓ Feature flag configurations validated for alignment with deployment strategies
+✓ No false positives or legitimate feature flag usage incorrectly flagged as issues`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskCISignalNoise: {
-		Type:            TaskCISignalNoise,
-		Category:        CategoryMap,
-		Name:            "CI Signal-to-Noise Scorer",
-		Description:     "Score CI signal vs noise ratio",
+		Type:        TaskCISignalNoise,
+		Category:    CategoryMap,
+		Name:        "CI Signal-to-Noise Scorer",
+		Description: "Analyze CI pipeline to measure signal-to-noise ratio and optimize build/test reliability",
+		Scope:       "CI/CD - Pipeline Optimization and Test Reliability Enhancement",
+		DetailedInstructions: `1. Analyze CI pipeline execution data to identify signal (meaningful test results) vs noise (false positives/failures)
+   2. Measure test flakiness and identify sources of unreliable test results
+   3. Evaluate pipeline configuration and determine optimal test execution patterns
+   4. Analyze build success rates and identify patterns in failing builds
+   5. Review test suite organization and identify opportunities for parallelization or optimization
+   6. Document pipeline reliability metrics and trends over time
+   7. Identify test cases that consistently produce false positives or unreliable results
+   8. Evaluate resource allocation and execution time efficiency of CI processes
+   9. Create comprehensive pipeline analysis reports with optimization recommendations
+   10. Implement improvements to reduce noise and increase signal quality in CI pipelines
+   11. Establish ongoing monitoring for CI pipeline health and reliability metrics
+
+   CI pipeline analysis criteria:
+   - Test flakiness and false positive rates
+   - Build success rates and failure patterns
+   - Test suite organization and execution efficiency
+   - Resource utilization and execution time optimization
+   - Pipeline reliability metrics and trend analysis
+   - Signal-to-noise ratio calculation and improvement opportunities`,
+		AcceptanceCriteria: `✓ Comprehensive CI pipeline analysis completed with detailed signal-to-noise ratio assessment
+✓ All pipeline reliability issues properly identified and documented with root cause analysis
+✓ Test flakiness and false positive rates quantified and prioritized
+✓ Generated reports include pipeline metrics, reliability analysis, and optimization recommendations
+✓ Pipeline improvements implemented to reduce noise and increase meaningful test signals
+✓ Ongoing monitoring established for CI pipeline health and reliability
+✓ No false positives or legitimate pipeline behaviors incorrectly identified as noise`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
 	},
 	TaskHistoricalContext: {
-		Type:            TaskHistoricalContext,
-		Category:        CategoryMap,
-		Name:            "Historical Context Summarizer",
-		Description:     "Summarize historical context of code",
+		Type:        TaskHistoricalContext,
+		Category:    CategoryMap,
+		Name:        "Historical Context Summarizer",
+		Description: "Summarize historical context and evolution of codebase to aid understanding and decision making",
+		Scope:       "Knowledge Management - Historical Understanding and Context Preservation",
+		DetailedInstructions: `1. Analyze git history and commit messages to understand code evolution patterns
+   2. Identify major architectural changes, design decisions, and significant code modifications
+   3. Review issue tracker and project management data for context on why certain changes were made
+   4. Map technical debt accumulation and refactoring efforts over time
+   5. Document key milestones, releases, and important project events
+   6. Analyze team composition changes and their impact on codebase evolution
+   7. Identify patterns in code quality, architecture, and development practices
+   8. Create historical summaries that highlight important decisions and their consequences
+   9. Document lessons learned and best practices from past development experiences
+   10. Generate comprehensive historical context reports for team onboarding and knowledge transfer
+   11. Establish processes for ongoing historical context preservation and updating
+
+   Historical context analysis criteria:
+   - Major architectural changes and design decisions
+   - Technical debt evolution and refactoring patterns
+   - Key project milestones and release history
+   - Team composition and expertise evolution
+   - Development practice and tooling evolution
+   - Lessons learned and best practices from past experiences`,
+		AcceptanceCriteria: `✓ Comprehensive historical context analysis completed with detailed evolution patterns and decision insights
+✓ All major architectural and design decisions properly documented with historical background
+✓ Technical debt and refactoring evolution patterns clearly identified and summarized
+✓ Generated reports include historical context, lessons learned, and knowledge transfer documentation
+✓ Team onboarding materials created with relevant historical context and decision rationale
+✓ Historical knowledge preservation processes established for ongoing maintenance
+✓ No false positives or legitimate historical patterns incorrectly identified as irrelevant`,
 		CostTier:        CostMedium,
 		RiskLevel:       RiskLow,
 		DefaultInterval: 168 * time.Hour,
@@ -1759,28 +2308,109 @@ var registry = map[TaskType]TaskDefinition{
 
 	// Category 6: "For when things go sideways"
 	TaskRunbookGen: {
-		Type:            TaskRunbookGen,
-		Category:        CategoryEmergency,
-		Name:            "Runbook Generator",
-		Description:     "Generate operational runbooks",
+		Type:        TaskRunbookGen,
+		Category:    CategoryEmergency,
+		Name:        "Runbook Generator",
+		Description: "Automatically generate operational runbooks for common scenarios and incident response procedures",
+		Scope:       "Operations - Incident Response and Operational Procedures Documentation",
+		DetailedInstructions: `1. Analyze operational incidents, system failures, and common troubleshooting scenarios
+   2. Identify standard procedures and best practices for incident response and system recovery
+   3. Document step-by-step procedures for common operational tasks and emergency responses
+   4. Create runbooks with clear instructions, prerequisites, and expected outcomes
+   5. Validate runbook procedures through testing and verification in staging environments
+   6. Organize runbooks by scenario type, system component, or operational function
+   7. Ensure runbooks include necessary context, tools, and resources for successful execution
+   8. Create search-friendly documentation with clear headings, tags, and cross-references
+   9. Establish version control and update processes for runbook maintenance
+   10. Generate comprehensive runbook collections with clear navigation and accessibility
+   11. Implement feedback mechanisms for continuous improvement of operational procedures
+
+   Runbook generation criteria:
+   - Incident response procedures and emergency recovery steps
+   - Common operational tasks and routine maintenance procedures
+   - System troubleshooting and diagnostic workflows
+   - Tool and resource requirements for each procedure
+   - Success criteria and expected outcomes for each runbook
+   - Cross-referencing and searchability for easy access`,
+		AcceptanceCriteria: `✓ Comprehensive runbook generation completed with detailed incident response and operational procedures
+✓ All runbooks properly documented with clear instructions and expected outcomes
+✓ Runbook procedures validated through testing and verification in controlled environments
+✓ Generated runbooks include necessary context, tools, and resources for successful execution
+✓ Runbook organization and navigation established for easy access and search
+✓ Version control and update processes implemented for ongoing maintenance
+✓ No false positives or legitimate operational procedures incorrectly excluded from runbooks`,
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 720 * time.Hour,
 	},
 	TaskRollbackPlan: {
-		Type:            TaskRollbackPlan,
-		Category:        CategoryEmergency,
-		Name:            "Rollback Plan Generator",
-		Description:     "Generate rollback plans for changes",
+		Type:        TaskRollbackPlan,
+		Category:    CategoryEmergency,
+		Name:        "Rollback Plan Generator",
+		Description: "Generate comprehensive rollback plans for system changes and deployments",
+		Scope:       "Deployment - Risk Mitigation and Recovery Planning",
+		DetailedInstructions: `1. Analyze proposed system changes and deployments for potential rollback requirements
+   2. Identify critical components and dependencies that need careful rollback handling
+   3. Document step-by-step rollback procedures for different change types and deployment scenarios
+   4. Create rollback validation procedures to ensure successful recovery to previous state
+   5. Establish rollback prerequisites and prerequisites that must be satisfied before executing rollback
+   6. Identify rollback tools, scripts, and resources needed for successful execution
+   7. Validate rollback procedures through testing in staging or sandbox environments
+   8. Create rollback timelines and contingency plans for different failure scenarios
+   9. Document rollback success criteria and verification methods
+   10. Generate comprehensive rollback plan documentation with clear instructions and risk assessments
+   11. Establish processes for maintaining and updating rollback plans as systems evolve
+
+   Rollback plan generation criteria:
+   - Change impact analysis and rollback requirements assessment
+   - Step-by-step rollback procedures for different deployment scenarios
+   - Prerequisites and validation requirements for rollback execution
+   - Tools, scripts, and resources needed for rollback operations
+   - Timeline and contingency planning for different failure scenarios
+   - Success criteria and verification methods for rollback validation`,
+		AcceptanceCriteria: `✓ Comprehensive rollback plan generation completed with detailed procedures for system changes
+✓ All rollback scenarios properly documented with clear step-by-step instructions
+✓ Rollback procedures validated through testing in controlled environments
+✓ Generated rollback plans include prerequisites, tools, and success criteria
+✓ Risk assessments and contingency plans included for different failure scenarios
+✓ Rollback validation procedures established to ensure successful recovery
+✓ No false positives or legitimate changes incorrectly identified as requiring rollback`,
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 720 * time.Hour,
 	},
 	TaskPostmortemGen: {
-		Type:            TaskPostmortemGen,
-		Category:        CategoryEmergency,
-		Name:            "Incident Postmortem Draft Generator",
-		Description:     "Draft incident postmortem documents",
+		Type:        TaskPostmortemGen,
+		Category:    CategoryEmergency,
+		Name:        "Incident Postmortem Draft Generator",
+		Description: "Automatically generate draft postmortem documents for incidents and system failures",
+		Scope:       "Incident Management - Root Cause Analysis and Learning Documentation",
+		DetailedInstructions: `1. Analyze incident data, logs, and system behavior during failure events
+   2. Identify root causes and contributing factors to system failures or incidents
+   3. Document incident timeline, impact assessment, and recovery procedures
+   4. Create structured postmortem templates with key sections and analysis frameworks
+   5. Gather input from team members and stakeholders involved in incident response
+   6. Analyze patterns in incident causes and identify systemic issues or recurring problems
+   7. Document lessons learned and recommendations for preventing similar incidents
+   8. Create clear action items with owners and deadlines for implementing improvements
+   9. Validate postmortem findings through cross-checking with system data and team feedback
+   10. Generate comprehensive draft postmortems with structured analysis and actionable recommendations
+   11. Establish processes for reviewing and publishing final postmortem documents
+
+   Postmortem generation criteria:
+   - Incident timeline and impact assessment documentation
+   - Root cause analysis and contributing factor identification
+   - Lessons learned and improvement recommendations
+   - Action items with clear ownership and timelines
+   - Systemic issue identification and prevention strategies
+   - Stakeholder input and cross-functional analysis`,
+		AcceptanceCriteria: `✓ Comprehensive incident postmortem draft generation completed with structured analysis
+✓ All incident data properly analyzed for root cause identification and impact assessment
+✓ Generated postmortems include timeline, root cause analysis, and actionable recommendations
+✓ Lessons learned properly documented with clear improvement strategies
+✓ Action items created with specific owners, deadlines, and success criteria
+✓ Postmortem validation completed through cross-checking and stakeholder review
+✓ No false positives or legitimate incidents incorrectly categorized or analyzed`,
 		CostTier:        CostHigh,
 		RiskLevel:       RiskMedium,
 		DefaultInterval: 720 * time.Hour,

@@ -695,7 +695,7 @@ func (o *Orchestrator) buildImplementPrompt(task *tasks.Task, plan *PlanOutput, 
 		iterationNote = fmt.Sprintf("\n\n## Note\nThis is iteration %d. Previous attempts did not pass review. Pay attention to the feedback in the plan description.", iteration)
 	}
 
-	return fmt.Sprintf(`You are an implementation agent. Execute the plan for this task.
+	return fmt.Sprintf(`You are a senior software engineering agent. Execute the plan for this task. Tasks can contain code implementations, Scrum PO work like task grooming, writing documentation or tests and more. Act according to the task scope.  
 
 ## Task
 ID: %s
