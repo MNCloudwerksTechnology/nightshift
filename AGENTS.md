@@ -22,8 +22,8 @@ Nightshift is a CLI tool that orchestrates AI coding agents (Claude Code, Codex)
 - `internal/config/` - Configuration loading
 - `internal/budget/` - Cost tracking and limits
 - `internal/scheduler/` - Time-based job scheduling
-- `internal/agents/` - AI agent execution interfaces (Agent interface)
 - `internal/providers/` - AI provider usage tracking (Provider interface)
+- `internal/agents/` - Agent execution interfaces (Agent interface)
 - `internal/tasks/` - Task definitions and queue
 - `internal/orchestrator/` - Agent coordination
 
