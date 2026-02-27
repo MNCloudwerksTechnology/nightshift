@@ -1,5 +1,7 @@
 # Nightshift - AI Agent Instructions
 
+Respect the global `$HOME/.config/opencode/AGENTS.md` ruleset.
+
 ## MANDATORY: Use td for Task Management
 
 Run td usage --new-session at conversation start (or after /clear). This tells you what to work on next.
@@ -20,7 +22,8 @@ Nightshift is a CLI tool that orchestrates AI coding agents (Claude Code, Codex)
 - `internal/config/` - Configuration loading
 - `internal/budget/` - Cost tracking and limits
 - `internal/scheduler/` - Time-based job scheduling
-- `internal/providers/` - AI agent backends (Claude, Codex)
+- `internal/agents/` - AI agent execution interfaces (Agent interface)
+- `internal/providers/` - AI provider usage tracking (Provider interface)
 - `internal/tasks/` - Task definitions and queue
 - `internal/orchestrator/` - Agent coordination
 
